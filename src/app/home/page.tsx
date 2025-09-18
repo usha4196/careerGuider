@@ -30,8 +30,16 @@ const features = [
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <header className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <Logo />
+        <div>
+            <Button asChild variant="ghost">
+                <Link href="/login">Login</Link>
+            </Button>
+            <Button asChild>
+                <Link href="/signup">Sign Up</Link>
+            </Button>
+        </div>
       </header>
       <main className="flex-grow flex items-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,7 +53,7 @@ export default function HomePage() {
               progress, and build your skills.
             </p>
             <Button asChild size="lg">
-              <Link href="/dashboard">
+              <Link href="/signup">
                 Get Started <ArrowRight className="ml-2" />
               </Link>
             </Button>
