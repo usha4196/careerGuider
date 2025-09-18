@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/card';
 import { getCareerRecommendations } from '@/lib/actions';
 import type { CareerPathRecommendationsOutput } from '@/ai/flows/ai-career-path-recommendations';
-import { Loader2, Route, BookOpen, Trophy, Briefcase } from 'lucide-react';
+import { Loader2, Route, BookOpen, Trophy, Briefcase, GraduationCap, Code, Globe } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Accordion,
@@ -32,6 +32,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
 
 const formSchema = z.object({
   interests: z.string().min(3, 'Please describe your interests.'),
@@ -189,7 +190,11 @@ export default function CareerPathPage() {
                     Career Recommendations
                 </AccordionTrigger>
                 <AccordionContent className="pt-2 text-base">
-                    {recommendations.careerRecommendations}
+                    <div className="flex flex-wrap gap-2">
+                        {recommendations.careerRecommendations.split(',').map(c => c.trim()).filter(c => c).map((career, i) => (
+                            <Badge key={i} variant="secondary" className="text-base px-3 py-1">{career}</Badge>
+                        ))}
+                    </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2">
@@ -197,17 +202,34 @@ export default function CareerPathPage() {
                     <div className="flex items-center gap-2"><Route className="h-5 w-5"/>Step-by-Step Roadmap</div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-2">
-                    <ul className="list-decimal list-inside space-y-2">
-                        {recommendations.roadmap.split('. ').filter(s => s).map((step, i) => <li key={i}>{step}</li>)}
-                    </ul>
+                    <ol className="list-decimal list-inside space-y-2">
+                        {recommendations.roadmap.split('. ').filter(s => s).map((step, i) => <li key={i}>{step.replace(/^\d+\.\s*/, '')}</li>)}
+                    </ol>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
                 <AccordionTrigger className="text-lg font-semibold">
                     <div className="flex items-center gap-2"><BookOpen className="h-5 w-5"/>Suggested Resources</div>
                 </AccordionTrigger>
-                <AccordionContent className="pt-2">
-                    <p>{recommendations.suggestedResources}</p>
+                <AccordionContent className="pt-4 space-y-4">
+                    <div>
+                        <h4 className="font-semibold flex items-center gap-2 mb-2"><GraduationCap className="h-5 w-5 text-primary" />Courses</h4>
+                        <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                            {recommendations.suggestedResources.courses.map((course, i) => <li key={i}>{course}</li>)}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold flex items-center gap-2 mb-2"><BookOpen className="h-5 w-5 text-primary" />Books</h4>
+                         <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                            {recommendations.suggestedResources.books.map((book, i) => <li key={i}>{book}</li>)}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold flex items-center gap-2 mb-2"><Globe className="h-5 w-5 text-primary" />Online Platforms</h4>
+                         <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                            {recommendations.suggestedResources.onlinePlatforms.map((platform, i) => <li key={i}>{platform}</li>)}
+                        </ul>
+                    </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-4">
