@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -24,7 +25,7 @@ import {
 } from '@/components/ui/card';
 import { getCareerRecommendations } from '@/lib/actions';
 import type { CareerPathRecommendationsOutput } from '@/ai/flows/ai-career-path-recommendations';
-import { Loader2, Route, BookOpen, Trophy, Briefcase, GraduationCap, Code, Globe } from 'lucide-react';
+import { Loader2, Route, BookOpen, Trophy, GraduationCap, Globe } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Accordion,
