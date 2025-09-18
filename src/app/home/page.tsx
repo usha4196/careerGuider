@@ -62,7 +62,7 @@ export default function HomePage() {
         </div>
       </main>
       <footer className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} CareerCompass. All rights reserved.</p>
+        <p>&copy; 2025 CareerCompass. All rights reserved.</p>
       </footer>
     </div>
   );
