@@ -17,6 +17,7 @@ import {
   FileText,
   BrainCircuit,
   LogOut,
+  Map,
 } from 'lucide-react';
 import { Logo } from './logo';
 import { usePathname } from 'next/navigation';
@@ -28,6 +29,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/profile', icon: User, label: 'Profile' },
   { href: '/career-path', icon: Route, label: 'Career Path' },
+  { href: '/roadmaps', icon: Map, label: 'Roadmap Explorer' },
   { href: '/quiz', icon: Trophy, label: 'Skills Quiz' },
   { href: '/documents', icon: FileText, label: 'Documents' },
   { href: '/chat', icon: BrainCircuit, label: 'AI Chat Mentor' },

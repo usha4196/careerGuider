@@ -1,5 +1,6 @@
 import { AppSidebar } from '@/components/app-sidebar';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
+import { Toaster } from '@/components/ui/toaster';
 
 export default function AppLayout({
   children,
@@ -16,6 +17,7 @@ export default function AppLayout({
             </div>
         </SidebarInset>
       </div>
+      <Toaster />
     </SidebarProvider>
   );
 }
