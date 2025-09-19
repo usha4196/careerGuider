@@ -27,7 +27,7 @@ export default function SignupPage() {
     <Card>
       <CardHeader>
         <CardTitle>Create an Account</CardTitle>
-        <CardDescription>Join CareerCompass to find your future.</CardDescription>
+        <CardDescription>Join CareerGuider to find your future.</CardDescription>
       </CardHeader>
       <form onSubmit={handleSignup}>
         <CardContent className="space-y-4">

@@ -45,7 +45,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center py-16 md:py-24">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 font-headline bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary">
-              Find Your Future with CareerCompass
+              Find Your Future with CareerGuider
             </h1>
             <p className="max-w-3xl mx-auto text-lg md:text-xl text-foreground/80 mb-8">
               Your AI-powered companion for navigating the path from student to
@@ -53,7 +53,7 @@ export default function HomePage() {
               progress, and build your skills.
             </p>
             <Button asChild size="lg">
-              <Link href="/signup">
+              <Link href="/dashboard">
                 Get Started <ArrowRight className="ml-2" />
               </Link>
             </Button>
@@ -70,7 +70,7 @@ export default function HomePage() {
         </div>
       </main>
       <footer className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-muted-foreground text-sm">
-        <p>&copy; 2025 CareerCompass. All rights reserved.</p>
+        <p>&copy; 2025 CareerGuider. All rights reserved.</p>
       </footer>
     </div>
   );

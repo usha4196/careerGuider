@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'CareerCompass',
+  title: 'CareerGuider',
   description: 'Your AI-powered student career companion',
 };
 

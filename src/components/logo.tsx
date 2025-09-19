@@ -9,7 +9,7 @@ export function Logo({ className }: LogoProps) {
   return (
     <div className={cn('flex items-center gap-2 font-bold text-xl text-primary font-headline', className)}>
       <Compass className="h-6 w-6" />
-      <span>CareerCompass</span>
+      <span>CareerGuider</span>
     </div>
   );
 }
