@@ -1,4 +1,5 @@
 
+
 @keyframes float {
   0%, 100% {
     transform: translateY(0) rotate(var(--rotation, 0deg));
@@ -25,7 +26,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    z-index: -1;
+    z-index: 0;
 }
 
 .books-layer, .students-layer, .floating-elements {
@@ -91,4 +92,69 @@
 .group-1 .student:nth-child(2) { height: 40px; }
 .group-2 .student:nth-child(even) { height: 50px; }
 .group-3 .student:nth-child(1) { height: 55px; }
+
+/* Dashboard content animations */
+.content-animated-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none; /* Allows interaction with dashboard elements */
+}
+
+.animation-element {
+  position: absolute;
+  opacity: 0.05;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Book Animation */
+.book-anim {
+  width: 40px;
+  height: 30px;
+  background-color: #000; /* Black books */
+  animation: float-content 20s infinite;
+}
+
+/* Student Group Animation */
+.student-group-anim {
+  width: 60px;
+  height: 50px;
+  background-color: #000; /* Black students */
+  border-radius: 50% 50% 0 0;
+  animation: moveStudents-content 25s infinite;
+}
+
+/* Laptop Animation */
+.laptop-anim {
+  width: 50px;
+  height: 35px;
+  background-color: #000; /* Black laptop */
+  border-radius: 5px;
+  animation: floatLaptop-content 30s infinite;
+}
+
+/* Keyframe Animations */
+@keyframes float-content {
+  0% { transform: translate(0, 100vh) rotate(0deg); }
+  100% { transform: translate(100vw, -100px) rotate(360deg); }
+}
+
+@keyframes moveStudents-content {
+  0% { transform: translate(100vw, 100vh) scale(0.5); }
+  50% { transform: translate(50vw, 50vh) scale(1); }
+  100% { transform: translate(-100px, -100px) scale(0.5); }
+}
+
+@keyframes floatLaptop-content {
+  0% { transform: translate(0, 50vh) rotate(-10deg); }
+  25% { transform: translate(25vw, 30vh) rotate(10deg); }
+  50% { transform: translate(50vw, 60vh) rotate(-10deg); }
+  75% { transform: translate(75vw, 40vh) rotate(10deg); }
+  100% { transform: translate(100vw, 20vh) rotate(-10deg); }
+}
 
