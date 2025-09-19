@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './animations.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
