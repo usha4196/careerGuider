@@ -4,74 +4,74 @@
 
 @layer base {
   :root {
-    --background: 210 29% 97%; /* Light Gray: #F5F7FA */
-    --foreground: 211 25% 23%; /* Dark Gray: #2D3748 */
-    --card: 0 0% 100%;
-    --card-foreground: 211 25% 23%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 211 25% 23%;
-    --primary: 212 74% 22%; /* Deep Blue: #0F3460 */
+    --background: 227 65% 18%; /* Midnight Blue: #1A237E */
+    --foreground: 210 33% 90%; /* Platinum-like for text */
+    --card: 227 60% 25%;
+    --card-foreground: 210 33% 90%;
+    --popover: 227 65% 18%;
+    --popover-foreground: 210 33% 90%;
+    --primary: 217 83% 36%; /* Sapphire: #0D47A1 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 166 79% 44%; /* Teal: #16C79A */
+    --secondary: 173 100% 27%; /* Emerald: #00897B */
     --secondary-foreground: 0 0% 100%;
-    --muted: 220 13% 91%;
-    --muted-foreground: 211 25% 45%; /* Lighter Dark Gray */
-    --accent: 350 79% 57%; /* Coral: #E94560 */
+    --muted: 227 60% 30%;
+    --muted-foreground: 210 33% 70%;
+    --accent: 0 65% 51%; /* Crimson: #C62828 */
     --accent-foreground: 0 0% 100%;
-    --destructive: 350 79% 57%; /* Using Coral for destructive */
+    --destructive: 0 65% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 85%;
-    --input: 220 13% 85%;
-    --ring: 212 74% 22%;
-    --chart-1: 212 74% 22%;
-    --chart-2: 166 79% 44%;
-    --chart-3: 350 79% 57%;
-    --chart-4: 45 100% 58%;
-    --chart-5: 275 39% 36%;
+    --border: 227 60% 30%;
+    --input: 227 60% 30%;
+    --ring: 217 83% 36%;
+    --chart-1: 217 83% 36%; /* Sapphire */
+    --chart-2: 173 100% 27%; /* Emerald */
+    --chart-3: 51 100% 50%; /* Gold */
+    --chart-4: 0 65% 51%; /* Crimson */
+    --chart-5: 210 33% 70%;
     --radius: 0.5rem;
 
-    --sidebar-background: 211 25% 23%; /* Dark Gray */
-    --sidebar-foreground: 210 29% 90%;
-    --sidebar-primary: 212 74% 32%;
+    --sidebar-background: 227 65% 12%; /* Darker Midnight Blue */
+    --sidebar-foreground: 210 33% 85%;
+    --sidebar-primary: 217 83% 46%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 211 25% 33%;
+    --sidebar-accent: 227 60% 25%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 211 25% 28%;
-    --sidebar-ring: 212 74% 32%;
+    --sidebar-border: 227-60-20;
+    --sidebar-ring: 217 83% 46%;
   }
 
   .dark {
-    --background: 211 25% 10%;
-    --foreground: 210 29% 90%;
-    --card: 211 25% 15%;
-    --card-foreground: 210 29% 90%;
-    --popover: 211 25% 10%;
-    --popover-foreground: 210 29% 90%;
-    --primary: 212 74% 42%;
+    --background: 227 65% 18%;
+    --foreground: 210 33% 90%;
+    --card: 227 60% 25%;
+    --card-foreground: 210 33% 90%;
+    --popover: 227 65% 18%;
+    --popover-foreground: 210 33% 90%;
+    --primary: 217 83% 46%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 166 79% 54%;
-    --secondary-foreground: 211 25% 10%;
-    --muted: 211 25% 20%;
-    --muted-foreground: 210 29% 70%;
-    --accent: 350 79% 67%;
-    --accent-foreground: 211 25% 10%;
-    --destructive: 350 79% 67%;
+    --secondary: 173 100% 37%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 227 60% 30%;
+    --muted-foreground: 210 33% 70%;
+    --accent: 0 75% 61%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 61%;
     --destructive-foreground: 0 0% 98%;
-    --border: 211 25% 20%;
-    --input: 211 25% 20%;
-    --ring: 212 74% 42%;
+    --border: 227 60% 30%;
+    --input: 227 60% 30%;
+    --ring: 217 83% 46%;
     
-    --chart-1: 212 74% 42%;
-    --chart-2: 166 79% 54%;
+    --chart-1: 217 83% 46%;
+    --chart-2: 173 100% 37%;
 
-    --sidebar-background: 211 25% 15%;
-    --sidebar-foreground: 210 29% 90%;
-    --sidebar-primary: 212 74% 42%;
+    --sidebar-background: 227 65% 12%;
+    --sidebar-foreground: 210 33% 85%;
+    --sidebar-primary: 217 83% 46%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 211 25% 25%;
+    --sidebar-accent: 227 60% 25%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 211 25% 20%;
-    --sidebar-ring: 212 74% 42%;
+    --sidebar-border: 227 60% 20%;
+    --sidebar-ring: 217 83% 46%;
   }
 }
 
