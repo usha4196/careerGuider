@@ -1,5 +1,6 @@
 
 
+
 @keyframes float {
   0%, 100% {
     transform: translateY(0) rotate(var(--rotation, 0deg));
@@ -113,7 +114,7 @@
 }
 
 /* Book Animation */
-.book-anim {
+.book {
   width: 40px;
   height: 30px;
   background-color: #000; /* Black books */
@@ -121,21 +122,21 @@
 }
 
 /* Student Group Animation */
-.student-group-anim {
+.student-group {
   width: 60px;
   height: 50px;
   background-color: #000; /* Black students */
   border-radius: 50% 50% 0 0;
-  animation: moveStudents-content 25s infinite;
+  animation: move-students-content 25s infinite;
 }
 
 /* Laptop Animation */
-.laptop-anim {
+.laptop {
   width: 50px;
   height: 35px;
   background-color: #000; /* Black laptop */
   border-radius: 5px;
-  animation: floatLaptop-content 30s infinite;
+  animation: float-laptop-content 30s infinite;
 }
 
 /* Keyframe Animations */
@@ -144,13 +145,13 @@
   100% { transform: translate(100vw, -100px) rotate(360deg); }
 }
 
-@keyframes moveStudents-content {
+@keyframes move-students-content {
   0% { transform: translate(100vw, 100vh) scale(0.5); }
   50% { transform: translate(50vw, 50vh) scale(1); }
   100% { transform: translate(-100px, -100px) scale(0.5); }
 }
 
-@keyframes floatLaptop-content {
+@keyframes float-laptop-content {
   0% { transform: translate(0, 50vh) rotate(-10deg); }
   25% { transform: translate(25vw, 30vh) rotate(10deg); }
   50% { transform: translate(50vw, 60vh) rotate(-10deg); }

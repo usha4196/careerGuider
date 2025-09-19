@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { AppSidebar } from '@/components/app-sidebar';
@@ -12,7 +13,7 @@ function AnimatedBackground() {
     if (!container) return;
     if (container.children.length > 1) return; // Avoid re-creating elements
 
-    const elements = ['book-anim', 'student-group-anim', 'laptop-anim'];
+    const elements = ['book', 'student-group', 'laptop'];
     
     for (let i = 0; i < 15; i++) {
       const element = document.createElement('div');
