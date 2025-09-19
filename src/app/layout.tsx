@@ -3,23 +3,18 @@ import './globals.css';
 import './animations.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
-import { Baskervville, Lato, Montserrat, Inter } from 'next/font/google';
+import { Montserrat, Open_Sans } from 'next/font/google';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const baskervville = Baskervville({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-baskervville',
-});
-const lato = Lato({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-lato',
-});
 const montserrat = Montserrat({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-montserrat',
+});
+
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-open-sans',
 });
 
 export const metadata: Metadata = {
@@ -34,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn('font-body antialiased min-h-screen', baskervville.variable, lato.variable, montserrat.variable, inter.variable)}>
+      <body className={cn('font-body antialiased min-h-screen', montserrat.variable, openSans.variable)}>
         {children}
         <Toaster />
       </body>

@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['var(--font-lato)', 'sans-serif'],
-        headline: ['var(--font-baskervville)', 'serif'],
-        data: ['var(--font-inter)', 'sans-serif'],
+        body: ['var(--font-open-sans)', 'sans-serif'],
+        headline: ['var(--font-montserrat)', 'sans-serif'],
+        data: ['var(--font-open-sans)', 'sans-serif'],
         accent: ['var(--font-montserrat)', 'sans-serif'],
         code: ['monospace'],
       },
