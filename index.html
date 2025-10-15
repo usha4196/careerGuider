@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PlaceTrack Ultimate – Student Placement Tracker</title>
+  <meta name="description" content="All-in-one student placement tracker inspired by Unstop and Naukri: jobs, competitions, learning hub with notes, pipeline, resume builder, ATS, analytics, notifications, badges, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231a73e8'/><text x='50' y='62' font-size='52' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://kit.fontawesome.com/a2d9d5a64e.js" crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a class="brand" href="#" data-view="dashboard">
+        <span class="brand-logo">PT</span>
+        <span class="brand-name">PlaceTrack Ultimate</span>
+      </a>
+
+      <div class="top-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="globalSearchInput" type="search" placeholder="Search jobs, competitions, notes, companies…" />
+      </div>
+
+      <div class="top-actions">
+        <div class="field-select">
+          <i class="fa-solid fa-layer-group"></i>
+          <select id="fieldSelector" aria-label="Select field">
+            <option value="all" selected>All Fields</option>
+            <option value="technology">Technology</option>
+            <option value="business">Business</option>
+            <option value="design">Design</option>
+            <option value="marketing">Marketing</option>
+            <option value="finance">Finance</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="engineering">Engineering</option>
+            <option value="arts">Arts</option>
+            <option value="science">Science</option>
+          </select>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+
+        <button class="icon-btn badge-anchor" id="notifBtn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge" id="notifBadge">0</span>
+        </button>
+
+        <div class="user-chip" title="Profile & settings">
+          <img src="https://api.dicebear.com/8.x/initials/svg?seed=Student" alt="avatar"/>
+          <span>Student</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <h3 class="nav-title">Explore</h3>
+        <a class="nav-link active" data-view="dashboard"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a class="nav-link" data-view="jobs"><i class="fa-solid fa-briefcase"></i>Jobs</a>
+        <a class="nav-link" data-view="competitions"><i class="fa-solid fa-trophy"></i>Competitions</a>
+        <a class="nav-link" data-view="learning"><i class="fa-solid fa-book-open"></i>Learning Hub</a>
+        <a class="nav-link" data-view="pipeline"><i class="fa-solid fa-diagram-project"></i>Pipeline</a>
+        <a class="nav-link" data-view="resume"><i class="fa-solid fa-file-lines"></i>Resume & ATS</a>
+        <a class="nav-link" data-view="interview"><i class="fa-solid fa-comments"></i>Interview Prep</a>
+        <a class="nav-link" data-view="skills"><i class="fa-solid fa-person-circle-check"></i>Skill Gap</a>
+        <a class="nav-link" data-view="networking"><i class="fa-solid fa-user-group"></i>Networking</a>
+        <a class="nav-link" data-view="vault"><i class="fa-solid fa-folder-open"></i>Document Vault</a>
+        <a class="nav-link" data-view="salary"><i class="fa-solid fa-scale-balanced"></i>Salary Tools</a>
+        <a class="nav-link" data-view="calendar"><i class="fa-solid fa-calendar-days"></i>Calendar</a>
+        <a class="nav-link" data-view="analytics"><i class="fa-solid fa-chart-line"></i>Analytics</a>
+        <a class="nav-link" data-view="referrals"><i class="fa-solid fa-hands-helping"></i>Referrals</a>
+        <a class="nav-link" data-view="wellness"><i class="fa-solid fa-heart"></i>Wellness</a>
+        <a class="nav-link" data-view="feedback"><i class="fa-solid fa-clipboard-check"></i>Interview Feedback</a>
+        <a class="nav-link" data-view="research"><i class="fa-solid fa-building"></i>Company Research</a>
+        <a class="nav-link" data-view="emails"><i class="fa-solid fa-envelope"></i>Email Templates</a>
+        <a class="nav-link" data-view="achievements"><i class="fa-solid fa-medal"></i>Badges</a>
+      </nav>
+      <footer class="sidebar-footer">
+        <button class="primary w-100" id="quickAddBtn"><i class="fa-solid fa-plus"></i>Quick Add</button>
+      </footer>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content" id="content">
+      <!-- Views injected by app.js -->
+      <section class="view" id="dashboardView" data-view="dashboard"></section>
+      <section class="view" id="jobsView" data-view="jobs" hidden></section>
+      <section class="view" id="competitionsView" data-view="competitions" hidden></section>
+      <section class="view" id="learningView" data-view="learning" hidden></section>
+      <section class="view" id="pipelineView" data-view="pipeline" hidden></section>
+      <section class="view" id="resumeView" data-view="resume" hidden></section>
+      <section class="view" id="interviewView" data-view="interview" hidden></section>
+      <section class="view" id="skillsView" data-view="skills" hidden></section>
+      <section class="view" id="networkingView" data-view="networking" hidden></section>
+      <section class="view" id="vaultView" data-view="vault" hidden></section>
+      <section class="view" id="salaryView" data-view="salary" hidden></section>
+      <section class="view" id="calendarView" data-view="calendar" hidden></section>
+      <section class="view" id="analyticsView" data-view="analytics" hidden></section>
+      <section class="view" id="referralsView" data-view="referrals" hidden></section>
+      <section class="view" id="wellnessView" data-view="wellness" hidden></section>
+      <section class="view" id="feedbackView" data-view="feedback" hidden></section>
+      <section class="view" id="researchView" data-view="research" hidden></section>
+      <section class="view" id="emailsView" data-view="emails" hidden></section>
+      <section class="view" id="achievementsView" data-view="achievements" hidden></section>
+    </main>
+
+    <!-- Toast / Notifications panel -->
+    <div id="toastContainer" class="toast-container"></div>
+    <div id="notifPanel" class="notif-panel" hidden>
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <button class="icon-btn" id="notifClose" aria-label="Close notifications"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="notifList" class="notif-list"></div>
+    </div>
+
+    <!-- Modal root -->
+    <div id="modalRoot" class="modal-root" hidden></div>
+  </div>
+</body>
+</html>
